@@ -19,11 +19,11 @@ Seshift follows [Ponytail](https://github.com/DietrichGebert/ponytail):
 - Do not remove validation, error handling, accessibility, or security checks to reduce code.
 - Add a focused test for non-trivial logic and state transitions.
 - Update both READMEs when user-visible behavior changes.
-- Document intentional limitations with a \`shortcut:\` comment when they are relevant to code.
+- Document intentional limitations with a `shortcut:` comment when they are relevant to code.
 
 ## Pull requests
 
-For external contributions, open a pull request against \`main\`. Include:
+For external contributions, open a pull request against `main`. Include:
 
 1. The user problem and intended behavior.
 2. Why the implementation is the smallest complete solution.
@@ -37,10 +37,10 @@ Do not bundle unrelated formatting or refactoring.
 
 Use short, descriptive messages, for example:
 
-- \`docs: clarify profile deletion behavior\`
-- \`feat: add fresh account profiles\`
-- \`fix: preserve source tab when switching fails\`
-- \`test: cover registrable domain resolution\`
+- `docs: clarify profile deletion behavior`
+- `feat: add fresh account profiles`
+- `fix: preserve source tab when switching fails`
+- `test: cover registrable domain resolution`
 
 ## Reporting security issues
 

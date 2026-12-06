@@ -55,14 +55,14 @@ Official documentation:
 - https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/contextualIdentities/create
 - https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/contextualIdentities/remove
 
-Important findings:
+Documented findings:
 
 - The `contextualIdentities` permission is required to manage identities.
 - The `cookies` permission is required when creating a tab with `cookieStoreId`, even if the extension does not call the Cookies API.
-- Firefox enables the container feature for extensions that request `contextualIdentities`; the user can still disable it.
-- Firefox 153 introduced a built-in Containers experience. The exact minimum supported version for Seshift remains a technical decision, not an assumption.
-- Firefox 153 and later should use `getSupportedColors()` and `getSupportedIcons()` rather than a hardcoded list.
-- The API's `remove()` method removes a contextual identity. The public API reference does not promise forensic secure erasure of every storage artifact. Verify actual cleanup before describing deletion as secure erasure.
+- From Firefox 57, installing an extension that uses the contextual identities API enables the feature automatically; users can still disable it through Firefox preferences. API calls can then reject, so Seshift must surface a recoverable error.
+- Firefox 153+ provides `getSupportedColors()` and `getSupportedIcons()`. Query these APIs at runtime rather than hardcoding a permanent list.
+- The current Firefox ESR line is 153, so Firefox 153.0 is a documented common baseline for Stable and ESR support.
+- The API's `remove()` method removes a contextual identity. The public API reference does not promise forensic secure erasure of every storage artifact. Do not make such a guarantee.
 
 ## 3. Tab behavior and permissions
 
@@ -78,7 +78,8 @@ Findings:
 - `tabs.create({ cookieStoreId })` opens a tab in a specified container.
 - The `cookies` permission is required for that operation.
 - Basic tab APIs do not automatically require the broad `tabs` permission. Access to sensitive tab properties such as URLs needs the appropriate permission or a temporary `activeTab` grant.
-- Firefox Manifest V3 uses background scripts/event pages; do not ship a Chromium-only service worker.
+- Firefox Manifest V3 supports `background.scripts` and event pages. Firefox does not support `background.service_worker`; do not ship a Chromium-only service worker.
+- MV3 background event pages can be unloaded when idle. Durable operation state belongs in extension storage, and event listeners must be registered at top level.
 
 ## 4. Mozilla Add-ons requirements
 
@@ -90,19 +91,22 @@ Official references:
 For new Firefox add-ons submitted to AMO from November 3, 2025, the Gecko manifest metadata must declare data collection permissions. Seshift intends to use:
 
 ```json
-"browser_specific_settings": {
-  "gecko": {
-    "id": "seshift@mhdlabs",
-    "data_collection_permissions": {
-      "required": ["none"]
+{
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "seshift@mhdlabs",
+      "strict_min_version": "153.0",
+      "data_collection_permissions": {
+        "required": ["none"]
+      }
     }
   }
 }
 ```
 
-This is a planning example, not the final manifest. Confirm the final ID and metadata during packaging. The manifest must accurately reflect the shipped behavior.
+This is a planning example, not the final manifest. Confirm the final ID and metadata during packaging. The manifest declaration must accurately reflect the shipped behavior.
 
-The AMO policies emphasize clear disclosure, least surprise, and user control over data transmission. Seshift's no-transmission design should be preserved and verified in the final package.
+The AMO policies emphasize least privilege, self-contained code, and clear disclosure and control over data transmission. Seshift's no-transmission design should be preserved and verified in the final package.
 
 ## 5. Site-key resolution
 
@@ -124,6 +128,6 @@ Enable private suffixes. This keeps tenant domains such as `user.github.io` dist
 
 ## 7. Research conclusion
 
-The product is technically plausible using Firefox-native APIs. The highest-risk work is not the UI; it is validating container availability, permissions, tab creation, deletion cleanup, and restart recovery on the Firefox versions we intend to support.
+The official documentation supports the proposed Firefox-native architecture and a single Firefox 153.0+ compatibility baseline for Stable and ESR. This documentation review is sufficient to begin the real implementation; it is not evidence that every runtime edge case or deletion-cleanup detail has already been tested.
 
-The first implementation task must therefore be a small technical spike, not a full extension scaffold.
+The first implementation work should be the core profile engine, with focused tests added alongside the actual code. Do not create a disposable prototype as a separate phase.

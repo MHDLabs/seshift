@@ -7,11 +7,11 @@ The roadmap is ordered by risk, not by visual appeal. Do not build the popup bef
 **Goal:** prove the platform foundation before committing to a full implementation.
 
 - [ ] Create a tiny disposable Firefox extension that requests only the proposed permissions.
-- [ ] Verify \`contextualIdentities.query()\` and \`create()\` on current Firefox Stable.
+- [ ] Verify `contextualIdentities.query()` and `create()` on current Firefox Stable.
 - [ ] Repeat on the current Firefox ESR.
-- [ ] Verify \`getSupportedColors()\` and \`getSupportedIcons()\`; do not hardcode API values.
-- [ ] Verify \`tabs.create({ cookieStoreId })\` with the required permission.
-- [ ] Verify tab queries by \`cookieStoreId\`.
+- [ ] Verify `getSupportedColors()` and `getSupportedIcons()`; do not hardcode API values.
+- [ ] Verify `tabs.create({ cookieStoreId })` with the required permission.
+- [ ] Verify tab queries by `cookieStoreId`.
 - [ ] Verify that closing tabs and removing an identity behaves as expected.
 - [ ] Inspect what Firefox actually removes when an identity is deleted. Do not promise secure erasure without evidence.
 - [ ] Test restart and extension-background failure during create and delete.
@@ -69,7 +69,7 @@ The roadmap is ordered by risk, not by visual appeal. Do not build the popup bef
 - [ ] Verify no cookie or credential access is implemented.
 - [ ] Inspect the final permission set.
 - [ ] Run unit and Firefox integration tests.
-- [ ] Run \`web-ext lint\` on the release package.
+- [ ] Run `web-ext lint` on the release package.
 - [ ] Review privacy and security documentation against the actual code.
 - [ ] Prepare AMO listing text, screenshots, support URL, and source package.
 - [ ] Submit to Mozilla Add-ons and resolve review findings.

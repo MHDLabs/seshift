@@ -46,16 +46,20 @@ Development follows the rules in [AGENTS.md](../AGENTS.md) and the upstream [Pon
 
 The project is licensed under GNU GPL version 3 only.
 
+### D-011: Documentation-based technical validation
+
+Phase 0 is completed through review of official Mozilla documentation and written architecture decisions. It does not require a disposable extension, proof-of-concept, or separate API experiment. Runtime behavior remains subject to integration testing during implementation and release validation.
+
+### D-012: Firefox 153.0 minimum
+
+The minimum supported browser is Firefox Desktop 153.0. The same baseline covers Firefox Stable 153+ and ESR 153+. This allows Seshift to use the documented `contextualIdentities.getSupportedColors()` and `getSupportedIcons()` APIs without a legacy hardcoded-value fallback. Firefox ESR 115 and earlier are unsupported.
+
 ## Pending technical decisions
 
-### P-001: Minimum Firefox version
+### P-001: Exact data cleanup on container removal
 
-Choose only after testing current Stable and ESR. The manifest must include the final `strict_min_version`.
+The WebExtensions API documents identity removal, but does not promise forensic secure erasure of every storage artifact. Actual cleanup behavior must be checked during implementation/release validation before making a user-facing deletion guarantee.
 
-### P-002: Exact data cleanup on container removal
-
-The WebExtensions API documents identity removal, but the project must verify the actual cleanup behavior for cookies and other container-managed storage before making a user-facing deletion guarantee.
-
-### P-003: Build and test tooling
+### P-002: Build and test tooling
 
 The proposed stack is TypeScript, native HTML/CSS, esbuild, Vitest, and web-ext. Keep only the tools that prove useful during the first implementation.

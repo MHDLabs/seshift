@@ -46,7 +46,7 @@ These projects cover automatic routing, container UX, cookie management, or gene
 
 ## 2. Firefox contextual identities
 
-Firefox contextual identities (containers) give each identity a distinct cookie store. Tabs can be opened in a chosen identity by passing its \`cookieStoreId\`.
+Firefox contextual identities (containers) give each identity a distinct cookie store. Tabs can be opened in a chosen identity by passing its `cookieStoreId`.
 
 Official documentation:
 
@@ -57,12 +57,12 @@ Official documentation:
 
 Important findings:
 
-- The \`contextualIdentities\` permission is required to manage identities.
-- The \`cookies\` permission is required when creating a tab with \`cookieStoreId\`, even if the extension does not call the Cookies API.
-- Firefox enables the container feature for extensions that request \`contextualIdentities\`; the user can still disable it.
+- The `contextualIdentities` permission is required to manage identities.
+- The `cookies` permission is required when creating a tab with `cookieStoreId`, even if the extension does not call the Cookies API.
+- Firefox enables the container feature for extensions that request `contextualIdentities`; the user can still disable it.
 - Firefox 153 introduced a built-in Containers experience. The exact minimum supported version for Seshift remains a technical decision, not an assumption.
-- Firefox 153 and later should use \`getSupportedColors()\` and \`getSupportedIcons()\` rather than a hardcoded list.
-- The API's \`remove()\` method removes a contextual identity. The public API reference does not promise forensic secure erasure of every storage artifact. Verify actual cleanup before describing deletion as secure erasure.
+- Firefox 153 and later should use `getSupportedColors()` and `getSupportedIcons()` rather than a hardcoded list.
+- The API's `remove()` method removes a contextual identity. The public API reference does not promise forensic secure erasure of every storage artifact. Verify actual cleanup before describing deletion as secure erasure.
 
 ## 3. Tab behavior and permissions
 
@@ -75,9 +75,9 @@ Official documentation:
 
 Findings:
 
-- \`tabs.create({ cookieStoreId })\` opens a tab in a specified container.
-- The \`cookies\` permission is required for that operation.
-- Basic tab APIs do not automatically require the broad \`tabs\` permission. Access to sensitive tab properties such as URLs needs the appropriate permission or a temporary \`activeTab\` grant.
+- `tabs.create({ cookieStoreId })` opens a tab in a specified container.
+- The `cookies` permission is required for that operation.
+- Basic tab APIs do not automatically require the broad `tabs` permission. Access to sensitive tab properties such as URLs needs the appropriate permission or a temporary `activeTab` grant.
 - Firefox Manifest V3 uses background scripts/event pages; do not ship a Chromium-only service worker.
 
 ## 4. Mozilla Add-ons requirements
@@ -89,7 +89,7 @@ Official references:
 
 For new Firefox add-ons submitted to AMO from November 3, 2025, the Gecko manifest metadata must declare data collection permissions. Seshift intends to use:
 
-\`\`\`json
+```json
 "browser_specific_settings": {
   "gecko": {
     "id": "seshift@mhdlabs",
@@ -98,7 +98,7 @@ For new Firefox add-ons submitted to AMO from November 3, 2025, the Gecko manife
     }
   }
 }
-\`\`\`
+```
 
 This is a planning example, not the final manifest. Confirm the final ID and metadata during packaging. The manifest must accurately reflect the shipped behavior.
 
@@ -106,19 +106,19 @@ The AMO policies emphasize clear disclosure, least surprise, and user control ov
 
 ## 5. Site-key resolution
 
-A hand-written suffix parser is not reliable. Use the Public Suffix List through \`tldts\`:
+A hand-written suffix parser is not reliable. Use the Public Suffix List through `tldts`:
 
 - https://github.com/remusao/tldts
 - https://publicsuffix.org/list/
 
-Enable private suffixes. This keeps tenant domains such as \`user.github.io\` distinct instead of grouping all tenants under \`github.io\`.
+Enable private suffixes. This keeps tenant domains such as `user.github.io` distinct instead of grouping all tenants under `github.io`.
 
 ## 6. Known product limitations
 
 - Firefox containers separate browser-managed storage, not IP address or device/browser fingerprint.
 - A container is not restricted to one domain. Cross-domain redirects and manual navigation may create data for other sites inside the same container.
 - Private Browsing windows and Never Remember History do not support the standard container workflow.
-- A page reaching the \`complete\` loading state does not prove a successful HTTP response or successful website login.
+- A page reaching the `complete` loading state does not prove a successful HTTP response or successful website login.
 - Replacing a tab does not transfer its back/forward history.
 - The API's identity-removal promise must not be described as guaranteed forensic erasure.
 

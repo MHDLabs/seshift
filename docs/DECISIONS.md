@@ -50,7 +50,7 @@ The project is licensed under GNU GPL version 3 only.
 
 ### P-001: Minimum Firefox version
 
-Choose only after testing current Stable and ESR. The manifest must include the final \`strict_min_version\`.
+Choose only after testing current Stable and ESR. The manifest must include the final `strict_min_version`.
 
 ### P-002: Exact data cleanup on container removal
 

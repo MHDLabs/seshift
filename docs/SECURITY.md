@@ -18,7 +18,7 @@ The active URL is read only after the user invokes the extension. Accept only HT
 
 ### Extension storage
 
-Validate stored records before using them. A malformed, stale, or missing \`cookieStoreId\` must not be used to delete a container.
+Validate stored records before using them. A malformed, stale, or missing `cookieStoreId` must not be used to delete a container.
 
 ### Firefox container API
 
@@ -31,7 +31,7 @@ Websites are untrusted. Seshift must not inject scripts, inspect page contents, 
 ## Required safeguards
 
 - Validate profile IDs, names, site keys, colors, icons, and stored state.
-- Use exact \`cookieStoreId\` matching for tab queries and deletion.
+- Use exact `cookieStoreId` matching for tab queries and deletion.
 - Show the affected tab count before destructive deletion.
 - Persist deletion intent before closing tabs.
 - Remove profile metadata only after Firefox confirms identity removal.

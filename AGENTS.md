@@ -45,15 +45,18 @@ Comments explain why, not what.
 
 ## Seshift-specific constraints
 
-- Firefox Desktop is the only target. Do not add Chrome or Android compatibility.
-- Firefox Containers are the session-isolation primitive. Do not implement cookie copying, credential capture, or a parallel session store.
+- Firefox Desktop 153.0+ (Stable and ESR) is the supported target. Do not add Chrome or Android compatibility.
+- Use Firefox Manifest V3 background scripts/event pages, not a Chromium-only service worker.
+- Register background event listeners at module startup and persist durable state; event-page memory may be discarded.
+- Use Firefox Containers as the session-isolation primitive. Do not implement cookie copying, credential capture, or a parallel session store.
+- Query Firefox's supported container colors and icons through the contextual identity APIs; do not assume a permanent list.
 - Never read, export, log, transmit, or persist website cookies, passwords, authentication tokens, or page contents.
 - Do not add host permissions, remote code, analytics, telemetry, cloud sync, or a backend without explicit product approval.
 - Never delete or adopt a container unless its ownership is proven by a stored Seshift profile record.
 - A failed create, switch, or delete must not silently destroy the user's source tab or profile metadata.
 - Keep the registrable-domain site-key behavior defined in the product and architecture documents.
 - Do not claim that containers hide IP addresses or browser fingerprints.
-- Keep Firefox's own behavior and supported API values authoritative. Query supported container colors and icons rather than assuming a permanent list.
+- Do not claim secure or forensic data erasure based only on the contextual identity removal API.
 
 ## Repository workflow
 

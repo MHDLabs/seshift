@@ -72,17 +72,17 @@ Examples:
 
 | URL host | Site key |
 |---|---|
-| \`github.com\` | \`domain:github.com\` |
-| \`www.github.com\` | \`domain:github.com\` |
-| \`gist.github.com\` | \`domain:github.com\` |
-| \`mail.google.com\` | \`domain:google.com\` |
-| \`user.github.io\` | \`domain:user.github.io\` |
-| \`another.github.io\` | \`domain:another.github.io\` |
+| `github.com` | `domain:github.com` |
+| `www.github.com` | `domain:github.com` |
+| `gist.github.com` | `domain:github.com` |
+| `mail.google.com` | `domain:google.com` |
+| `user.github.io` | `domain:user.github.io` |
+| `another.github.io` | `domain:another.github.io` |
 
 For localhost, IP addresses, and hosts without a registrable domain, use a normalized origin key:
 
-- \`origin:http://localhost:3000\`
-- \`origin:http://127.0.0.1:8080\`
+- `origin:http://localhost:3000`
+- `origin:http://127.0.0.1:8080`
 
 Normalization:
 
@@ -94,7 +94,7 @@ Normalization:
 - Support only HTTP and HTTPS.
 - Do not treat internal Firefox pages, extension pages, file URLs, or other schemes as websites.
 
-The PSL resolver must use private suffix rules so hosted tenants such as \`user.github.io\` remain separate.
+The PSL resolver must use private suffix rules so hosted tenants such as `user.github.io` remain separate.
 
 ## 6. Profile behavior
 
@@ -104,7 +104,7 @@ A profile contains:
 - Site key.
 - User-visible name.
 - Firefox-supported container color and icon.
-- Firefox \`cookieStoreId\`.
+- Firefox `cookieStoreId`.
 - Creation timestamp.
 - Last-used timestamp, updated only by Seshift actions.
 - Lifecycle state.
@@ -123,7 +123,7 @@ Creation is always **fresh**:
 2. Seshift resolves the site key.
 3. The user chooses a profile name, color, and icon.
 4. Seshift creates a new, empty Firefox contextual identity.
-5. Seshift stores the returned \`cookieStoreId\` and profile metadata.
+5. Seshift stores the returned `cookieStoreId` and profile metadata.
 6. Seshift opens the current URL in a new tab using that container.
 7. The user signs in manually.
 
@@ -137,7 +137,7 @@ Both modes are supported.
 
 ### Switch & Open
 
-- Open the current page URL in a new tab using the selected profile's \`cookieStoreId\`.
+- Open the current page URL in a new tab using the selected profile's `cookieStoreId`.
 - Keep the source tab open.
 - Activate the destination tab.
 
@@ -160,7 +160,7 @@ Deletion uses the **close** policy:
 1. Show the profile name and the number of tabs using its container.
 2. Ask the user to confirm that those tabs will be closed.
 3. Mark the profile as deleting so new Seshift switches cannot target it.
-4. Close only tabs whose \`cookieStoreId\` exactly matches the profile record.
+4. Close only tabs whose `cookieStoreId` exactly matches the profile record.
 5. Remove the contextual identity through Firefox.
 6. Delete the Seshift metadata only after Firefox confirms identity removal.
 

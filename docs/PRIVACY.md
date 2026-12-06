@@ -16,7 +16,7 @@ Seshift stores profile metadata in `browser.storage.local`:
 - Profile lifecycle status.
 - User settings.
 
-This metadata is stored in the user's local Firefox profile. It is not synchronized by Seshift.
+This metadata is stored in the user's local Firefox profile. It is not synchronized by Seshift. Seshift does not add encryption to Firefox's local extension storage; anyone who can access the local Firefox profile may be able to inspect this metadata.
 
 ## Data Seshift does not collect or transmit
 

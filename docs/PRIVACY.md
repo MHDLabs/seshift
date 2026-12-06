@@ -6,12 +6,12 @@ Seshift is designed to work locally inside Firefox. It has no backend and does n
 
 ## Data Seshift stores
 
-Seshift stores profile metadata in \`browser.storage.local\`:
+Seshift stores profile metadata in `browser.storage.local`:
 
 - Seshift profile ID.
 - Website key (registrable domain or normalized origin).
 - User-selected profile name, color, and icon.
-- Firefox container ID (\`cookieStoreId\`).
+- Firefox container ID (`cookieStoreId`).
 - Creation and last-used timestamps.
 - Profile lifecycle status.
 - User settings.
@@ -37,16 +37,16 @@ The extension does not need a server, account, analytics SDK, or remote API.
 
 Firefox owns the container's cookie store and other browser-managed data. Seshift stores only the container identifier needed to open tabs in that container.
 
-The \`cookies\` permission is required by Firefox when an extension creates a tab with a \`cookieStoreId\`. Seshift does not use the Cookies API to read or write cookie values.
+The `cookies` permission is required by Firefox when an extension creates a tab with a `cookieStoreId`. Seshift does not use the Cookies API to read or write cookie values.
 
 ## Permissions
 
 The intended permissions are:
 
-- \`storage\`: save profile metadata and settings locally.
-- \`activeTab\`: read the active page URL after the user invokes Seshift.
-- \`contextualIdentities\`: create and manage Firefox containers.
-- \`cookies\`: allow Firefox to open a tab in a selected container.
+- `storage`: save profile metadata and settings locally.
+- `activeTab`: read the active page URL after the user invokes Seshift.
+- `contextualIdentities`: create and manage Firefox containers.
+- `cookies`: allow Firefox to open a tab in a selected container.
 
 No host permissions or all-sites content access are intended.
 

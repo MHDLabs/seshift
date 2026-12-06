@@ -14,6 +14,7 @@ Seshift stores profile metadata in `browser.storage.local`:
 - Firefox container ID (`cookieStoreId`).
 - Creation and last-used timestamps.
 - Profile lifecycle status.
+- In-progress switch records: profile id, source and destination tab ids, and outcome. No URLs are stored in these records.
 - User settings.
 
 This metadata is stored in the user's local Firefox profile. It is not synchronized by Seshift. Seshift does not add encryption to Firefox's local extension storage; anyone who can access the local Firefox profile may be able to inspect this metadata.
@@ -47,6 +48,7 @@ The intended permissions are:
 - `activeTab`: read the active page URL after the user invokes Seshift.
 - `contextualIdentities`: create and manage Firefox containers.
 - `cookies`: allow Firefox to open a tab in a selected container.
+- `webNavigation`: only while a “replace current tab” switch is in progress, to tell a completed destination navigation from a failed one before closing the original tab. Only the destination tab's top-level events are processed; navigation addresses are not stored, logged, or transmitted.
 
 No host permissions or all-sites content access are intended.
 

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Seshift">
+  <rect x="6" y="6" width="116" height="116" rx="26" fill="#1b1f2a"/>
+  <rect x="6" y="6" width="116" height="116" rx="26" fill="none" stroke="#37adff" stroke-width="4"/>
+  <path d="M38 44c4-8 14-12 26-12 14 0 24 6 24 16 0 9-7 13-17 15l-12 2c-9 2-15 6-15 14 0 9 9 15 22 15 12 0 21-5 25-13" fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="round"/>
+  <path d="M88 84l16 16M104 100l-14 4 4-14" fill="none" stroke="#37adff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="34" cy="96" r="7" fill="#37adff"/>
+</svg>

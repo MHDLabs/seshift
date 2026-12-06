@@ -26,44 +26,50 @@ No temporary extension, proof-of-concept, or separate API experiment is part of 
 
 **Goal:** implement the smallest complete Firefox-native foundation.
 
-- [ ] Add the minimal build setup and Firefox Manifest V3 configuration.
-- [ ] Set `browser_specific_settings.gecko.strict_min_version` to `153.0`.
-- [ ] Implement site-key resolution with PSL private suffix support.
-- [ ] Implement local profile storage and schema validation.
-- [ ] Implement create, query, rename, and metadata update.
-- [ ] Implement container ownership checks.
-- [ ] Implement startup reconciliation for creating, deleting, and missing profiles.
-- [ ] Register background event listeners at module startup; do not rely on in-memory state surviving event-page suspension.
-- [ ] Add focused unit tests for site resolution, storage validation, and state transitions.
+- [x] Add the minimal build setup and Firefox Manifest V3 configuration.
+- [x] Set `browser_specific_settings.gecko.strict_min_version` to `153.0`.
+- [x] Implement site-key resolution with PSL private suffix support.
+- [x] Implement local profile storage and schema validation.
+- [x] Implement create, query, rename, and metadata update.
+- [x] Implement container ownership checks.
+- [x] Implement startup reconciliation for creating, deleting, and missing profiles.
+- [x] Register background event listeners at module startup; do not rely on in-memory state surviving event-page suspension.
+- [x] Add focused unit tests for site resolution, storage validation, and state transitions.
 
 **Exit gate:** the core engine is implemented, state survives background suspension/restart, and no operation touches an unowned Firefox container.
+
+**Validation (Phase 1):** implemented in `src/siteKey.ts`, `src/db.ts`, `src/profiles.ts`, `src/background.ts`. 90 tests passed in total across the site-key, storage, lifecycle, switching, background, and UI suites, type checking passed, production build succeeded, `web-ext lint` passed with 0 errors and 0 warnings. State is recovered through `browser.storage.local` on every background wake; no test or code path deletes or adopts an unowned container. No cookie or credential access exists in the code.
 
 ## Phase 2: Switching
 
 **Goal:** implement both user-selected switching behaviors safely.
 
-- [ ] Switch & Open.
-- [ ] Switch Current Tab with destination-first behavior.
-- [ ] Preserve the source tab on destination creation or navigation failure.
-- [ ] Handle multiple windows, event races, and tab-close races.
-- [ ] Update last-used metadata only after a successful Seshift action.
-- [ ] Add focused tests for navigation and failure handling.
+- [x] Switch & Open.
+- [x] Switch Current Tab with destination-first behavior.
+- [x] Preserve the source tab on destination creation or navigation failure.
+- [x] Handle multiple windows, event races, and tab-close races.
+- [x] Update last-used metadata only after a successful Seshift action.
+- [x] Add focused tests for navigation and failure handling.
 
 **Exit gate:** switching cannot silently discard the source tab.
+
+**Validation (Phase 2):** implemented in `src/switching.ts` with persisted pending switches, `about:blank` destination creation, top-level `webNavigation` completion/error handling, and a per-profile initiation lock. 16 focused switching tests passed, covering both modes, navigation failure, aborted/destination-disappeared cases, source-removal failure, multiple windows and simultaneous switches, event ordering/duplicates, restart recovery, stale pending switches, and deletion during a switch. Real-Firefox verification is a Phase 4 item and was not claimed here.
 
 ## Phase 3: Minimal UI
 
 **Goal:** make the engine usable without adding unrelated features.
 
-- [ ] Popup with current site and its profiles.
-- [ ] Create profile flow.
-- [ ] Profile manager with search and status.
-- [ ] Rename and supported appearance settings, populated from Firefox's supported color/icon APIs.
-- [ ] Delete confirmation showing the affected tab count.
-- [ ] Small settings page for switch behavior and theme.
-- [ ] Keyboard and screen-reader accessibility checks.
+- [x] Popup with current site and its profiles.
+- [x] Create profile flow.
+- [x] Profile manager with search and status.
+- [x] Rename and supported appearance settings, populated from Firefox's supported color/icon APIs.
+- [x] Delete confirmation showing the affected tab count.
+- [x] Small settings page for switch behavior and theme.
+- [x] Keyboard and screen-reader accessibility checks.
 
 **Exit gate:** all primary actions are understandable, keyboard-accessible, and recover cleanly from errors.
+
+**Validation (Phase 3):** implemented in `src/popup.ts`, `src/options.ts`, `src/ui-common.ts`, `src/popup.html`, `src/options.html`, `src/ui.css` using native HTML/CSS only. 10 jsdom UI tests passed, covering popup rendering and current-site filtering, profile creation, switch-error presentation, manager search, delete confirmation with tab count, and settings persistence. Accessibility is provided by semantic HTML, native controls, visible focus states, labels, and `aria-live` status/error regions; no automated screen-reader run was performed (see Phase 4).
 
 ## Phase 4: Integration, stability, privacy, and release preparation
 

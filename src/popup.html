@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en" data-theme="system">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seshift</title>
+<link rel="stylesheet" href="ui.css">
+</head>
+<body class="popup">
+<header class="topbar">
+  <h1>Seshift</h1>
+  <button type="button" id="open-manager" class="link-button">Manage all profiles</button>
+</header>
+<main>
+  <section aria-labelledby="site-heading">
+    <h2 id="site-heading">Current website</h2>
+    <p id="site-line" class="muted">Loading…</p>
+    <p id="unsupported" class="error" role="alert" hidden></p>
+  </section>
+
+  <section aria-labelledby="profiles-heading">
+    <h2 id="profiles-heading">Profiles for this website</h2>
+    <p id="empty-state" class="muted" hidden>No profiles for this website yet. Create one below.</p>
+    <ul id="profile-list" class="profile-list"></ul>
+    <p id="behavior-line" class="muted"></p>
+  </section>
+
+  <section aria-labelledby="create-heading">
+    <h2 id="create-heading">Create a profile</h2>
+    <p class="muted">A fresh, empty container is created. You sign in manually in the new tab.</p>
+    <form id="create-form">
+      <label for="profile-name">Profile name</label>
+      <input id="profile-name" name="name" type="text" maxlength="100" autocomplete="off" required>
+      <div class="form-row">
+        <div>
+          <label for="profile-color">Color</label>
+          <select id="profile-color" name="color"></select>
+        </div>
+        <div>
+          <label for="profile-icon">Icon</label>
+          <select id="profile-icon" name="icon"></select>
+        </div>
+      </div>
+      <button type="submit" id="create-button" class="primary">Create profile</button>
+    </form>
+  </section>
+
+  <p id="status" class="status" role="status" aria-live="polite"></p>
+  <p id="form-error" class="error" role="alert" hidden></p>
+</main>
+<script src="popup.js"></script>
+</body>
+</html>

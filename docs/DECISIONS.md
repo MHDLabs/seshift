@@ -50,6 +50,10 @@ The project is licensed under GNU GPL version 3 only.
 
 Phase 0 is completed through review of official Mozilla documentation and written architecture decisions. It does not require a disposable extension, proof-of-concept, or separate API experiment. Runtime behavior remains subject to integration testing during implementation and release validation.
 
+### D-013: webNavigation for safe tab replacement
+
+The `webNavigation` permission is included, narrowly, to distinguish completed from failed destination navigations during Switch Current Tab. `tabs.onUpdated` cannot make that distinction reliably. Use is limited to in-progress switches, the exact destination tab, and top-level frames; URLs are never stored or transmitted. See the architecture document for the full justification.
+
 ### D-012: Firefox 153.0 minimum
 
 The minimum supported browser is Firefox Desktop 153.0. The same baseline covers Firefox Stable 153+ and ESR 153+. This allows Seshift to use the documented `contextualIdentities.getSupportedColors()` and `getSupportedIcons()` APIs without a legacy hardcoded-value fallback. Firefox ESR 115 and earlier are unsupported.
@@ -62,4 +66,4 @@ The WebExtensions API documents identity removal, but does not promise forensic 
 
 ### P-002: Build and test tooling
 
-The proposed stack is TypeScript, native HTML/CSS, esbuild, Vitest, and web-ext. Keep only the tools that prove useful during the first implementation.
+Resolved during implementation: TypeScript, native HTML/CSS, `tldts`, esbuild, Vitest (with jsdom for UI tests), and `web-ext` for linting/packaging. No UI framework was needed.

@@ -63,6 +63,7 @@ Documented findings:
 - Firefox 153+ provides `getSupportedColors()` and `getSupportedIcons()`. Query these APIs at runtime rather than hardcoding a permanent list.
 - The current Firefox ESR line is 153, so Firefox 153.0 is a documented common baseline for Stable and ESR support.
 - The API's `remove()` method removes a contextual identity. The public API reference does not promise forensic secure erasure of every storage artifact. Do not make such a guarantee.
+- Audit note, 6 December 2026: Firefox 153 renamed two container colors (`turquoise` → `cyan`, `toolbar` → `gray`) and added `violet`; legacy names are still accepted and normalised by Firefox. Seshift normalises legacy stored colors on validation and always fills pickers from `getSupportedColors()` / `getSupportedIcons()`. At the same date the current channels were Firefox Stable 161.0.1 and ESR 153.8.0, confirming ESR 153 as the current ESR line and `153.0` as the correct minimum.
 
 ## 3. Tab behavior and permissions
 

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en" data-theme="system">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seshift — Profiles and settings</title>
+<link rel="stylesheet" href="ui.css">
+</head>
+<body class="manager">
+<header class="topbar">
+  <h1>Seshift</h1>
+  <p class="muted">Switch accounts. Keep sessions separate.</p>
+</header>
+<main>
+  <section aria-labelledby="settings-heading">
+    <h2 id="settings-heading">Settings</h2>
+    <form id="settings-form">
+      <fieldset>
+        <legend>When switching to a profile</legend>
+        <label class="radio-label"><input type="radio" name="switchBehavior" value="open-new-tab"> Open in a new tab (keep the current tab)</label>
+        <label class="radio-label"><input type="radio" name="switchBehavior" value="replace-current-tab"> Replace the current tab (only after the destination loads)</label>
+      </fieldset>
+      <label for="theme-select">Theme</label>
+      <select id="theme-select" name="theme">
+        <option value="system">System</option>
+        <option value="dark">Dark</option>
+        <option value="light">Light</option>
+      </select>
+    </form>
+    <p id="settings-status" class="status" role="status" aria-live="polite"></p>
+  </section>
+
+  <section aria-labelledby="profiles-heading">
+    <h2 id="profiles-heading">All profiles</h2>
+    <label for="search">Search by website or profile name</label>
+    <input id="search" type="search" autocomplete="off" placeholder="e.g. github.com or Work">
+    <p id="empty-state" class="muted" hidden>No profiles yet. Create one from the Seshift popup on a website.</p>
+    <ul id="profile-list" class="profile-list"></ul>
+  </section>
+
+  <section aria-labelledby="about-heading">
+    <h2 id="about-heading">About, privacy, and permissions</h2>
+    <p>Seshift version <span id="version">1.0.0</span>. Profiles are stored only in this Firefox profile. Firefox owns each profile's session data; Seshift never reads cookies, passwords, or page contents.</p>
+    <p>Containers separate browser storage, but they do not hide your IP address or browser fingerprint, and a container is not restricted to one website.</p>
+    <h3>Permissions used</h3>
+    <ul>
+      <li><strong>storage</strong> — save profile metadata and settings locally.</li>
+      <li><strong>activeTab</strong> — read the current page address after you open Seshift.</li>
+      <li><strong>contextualIdentities</strong> — create and manage Firefox containers.</li>
+      <li><strong>cookies</strong> — required by Firefox to open a tab in a chosen container. Seshift does not read or write cookie values.</li>
+      <li><strong>webNavigation</strong> — only during a “replace current tab” switch, to confirm the destination loaded before closing the original tab. Navigation addresses are not stored.</li>
+    </ul>
+    <p>Deleting a profile closes only tabs in that profile's container, then removes the container. Firefox does not guarantee forensic erasure of all stored data.</p>
+    <p><a href="https://github.com/MHDLabs/seshift">Source and support</a></p>
+  </section>
+
+  <p id="page-error" class="error" role="alert" hidden></p>
+  <p id="page-status" class="status" role="status" aria-live="polite"></p>
+</main>
+<script src="options.js"></script>
+</body>
+</html>

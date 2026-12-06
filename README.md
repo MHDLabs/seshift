@@ -16,7 +16,7 @@
   <a href="docs/RESEARCH.md">Research</a>
 </p>
 
-> **Status:** Documentation-based technical validation is complete. Implementation has not started.
+> **Status:** Implemented. Phases 1–3 are complete and tested (see [Roadmap](docs/ROADMAP.md)). Real-Firefox integration testing and Mozilla Add-ons submission (Phase 4) are in progress; the extension has not been released yet.
 
 Seshift helps you keep multiple accounts for the same website in separate Firefox containers and switch between them without repeatedly signing out.
 
@@ -58,6 +58,20 @@ Firefox containers separate browser storage such as cookies between containers. 
 Phase 0 was completed through review of official Mozilla documentation. No disposable prototype was built. Runtime integration tests will be added alongside implementation and release validation.
 
 See [Product specification](docs/PRODUCT.md) for the complete behavior and acceptance criteria.
+
+## Development
+
+Requires Node.js 20+ and npm.
+
+```sh
+npm install
+npm test        # Vitest unit and UI tests
+npm run typecheck
+npm run build   # production build into dist/
+npm run webext:lint  # web-ext lint against the built package
+```
+
+Load the built extension temporarily in Firefox via `about:debugging` → “This Firefox” → “Load Temporary Add-on”, choosing `dist/manifest.json`. Use a disposable Firefox profile for testing; never test deletion flows against a personal profile.
 
 ## Development principles
 

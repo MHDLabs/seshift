@@ -36,6 +36,8 @@ Websites are untrusted. Seshift must not inject scripts, inspect page contents, 
 - Persist deletion intent before closing tabs.
 - Remove profile metadata only after Firefox confirms identity removal.
 - Preserve the source tab if destination creation or navigation fails.
+- Process `webNavigation` events only for a known in-progress switch's destination tab and top-level frame; never store or log navigation URLs.
+- Fail in-progress switches for a profile before deleting it, serialized against switch initiation, so a stale navigation event cannot close a tab for a deleted profile.
 - Never automatically adopt or delete unknown containers.
 - Do not log URLs, cookies, credentials, tokens, or page contents unnecessarily.
 - Keep dependencies minimal and review updates.

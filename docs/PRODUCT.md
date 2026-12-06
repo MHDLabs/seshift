@@ -145,7 +145,8 @@ Both modes are supported.
 ### Switch Current Tab
 
 - Create the destination tab first, initially without closing the source.
-- Wait for its initial navigation to complete.
+- Persist the pending switch operation before navigating the destination, so a background restart cannot lose the record.
+- Wait for its initial navigation to complete, observed with top-level `webNavigation` events for that exact tab.
 - If the destination tab cannot be created, disappears, or ends on a browser-internal error page, keep the source tab.
 - Close the source tab only after the destination is confirmed to have completed navigation.
 - If source-tab removal fails, keep both tabs and report the failure.
@@ -179,7 +180,7 @@ If a user removes a Seshift-owned container directly in Firefox:
 - Mark the profile as missing.
 - Do not silently create a replacement.
 - Do not silently delete the metadata.
-- Offer an explicit remove or recreate action only after the behavior is designed and tested.
+- Offer an explicit remove action (delete the metadata only) or recreate action (create a fresh container for the same profile). Both are implemented and tested.
 
 If a container cannot be matched to a stored Seshift profile record, it is not owned by Seshift. Never adopt or delete it automatically.
 

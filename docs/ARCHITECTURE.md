@@ -53,6 +53,7 @@ Expected APIs:
 | `browser.contextualIdentities` | Create, query, update, and remove Firefox containers |
 | `browser.tabs` | Read the active tab after user action, open destination tabs, query tabs by container, and close tabs |
 | `browser.storage.local` | Persist profile metadata and settings |
+| `browser.webNavigation` | During a replace-current-tab switch only: confirm the destination tab's top-level navigation completed or failed, before closing the source tab |
 
 Expected manifest permissions:
 
@@ -60,6 +61,9 @@ Expected manifest permissions:
 - `activeTab`
 - `contextualIdentities`
 - `cookies`
+- `webNavigation`
+
+Why `webNavigation` is present: a `tabs.onUpdated` completion check cannot reliably distinguish a successful navigation from a browser navigation failure. `webNavigation` provides the top-level `onCompleted` and `onErrorOccurred` events needed to honour the product guarantee that a failed destination navigation never closes the source tab. It is used only for in-progress Seshift switches, matched to the exact destination tab id and top-level frame (`frameId === 0`). Navigation URLs are never persisted, logged, or transmitted, and page content is never inspected. No URL filter is passed to the listeners: Firefox raises an exception for an empty filter object.
 
 Why `cookies` is present: Firefox requires it when `tabs.create()` is given a `cookieStoreId`. Seshift does not call the Cookies API and does not read or write cookie values.
 
@@ -69,7 +73,7 @@ Do not request:
 
 - `<all_urls>` or host permissions.
 - `tabs` unless a tested implementation requirement proves it necessary.
-- `webRequest`, `webNavigation`, `scripting`, `history`, `browsingData`, `proxy`, or `nativeMessaging`.
+- `webRequest`, `scripting`, `history`, `browsingData`, `proxy`, or `nativeMessaging`.
 
 The exact permission set must be checked against the built extension and AMO review before release.
 
@@ -118,7 +122,7 @@ Store only metadata in `browser.storage.local`.
 Suggested schema:
 
 ```ts
-type ProfileStatus = "active" | "missing" | "creating" | "deleting";
+type ProfileStatus = "active" | "missing" | "creating" | "deleting" | "recovery-required";
 
 interface AccountProfile {
   id: string;
@@ -137,10 +141,20 @@ interface ExtensionSettings {
   theme: "system" | "dark" | "light";
 }
 
+interface PendingSwitch {
+  id: string;
+  profileId: string;
+  sourceTabId: number;
+  destinationTabId: number;
+  createdAt: number;
+  outcome: "navigating" | "completed" | "failed";
+}
+
 interface ExtensionDatabase {
   schemaVersion: number;
   profiles: AccountProfile[];
   settings: ExtensionSettings;
+  pendingSwitches: PendingSwitch[];
 }
 ```
 
@@ -175,7 +189,7 @@ Minimal sequence:
 
 If a failure occurs, retain enough state to reconcile. Roll back only an identity whose ownership is proven by the pending operation. Never delete an unrelated identity to make the database look clean.
 
-On startup/event-page wake, reconcile pending records against Firefox identities. If ownership cannot be proven, leave the record visible for manual recovery.
+On startup/event-page wake, reconcile pending records against Firefox identities. If ownership cannot be proven, leave the record visible for manual recovery (`recovery-required`). Navigating pending switches are failed on reconciliation: completion cannot be proven after a restart, so the source tab is preserved.
 
 ## 10. Switch lifecycle
 
@@ -196,15 +210,17 @@ The source tab remains open.
 
 ### Replace current tab
 
-1. Register for destination tab load updates.
-2. Create the destination tab in the selected container.
-3. Confirm that the destination still exists and its initial navigation completed.
-4. Do not treat a completed navigation as proof of successful website authentication.
-5. If the destination is a browser-internal error page or the navigation fails, preserve the source tab.
-6. Close the source tab only after the destination is ready.
-7. If source removal fails, leave both tabs open and report the error.
+1. Create the destination tab in the selected container as `about:blank`, so early navigation events cannot be lost.
+2. Persist a pending-switch record (profile id, source and destination tab ids, outcome `navigating`) before navigating the destination.
+3. Navigate the destination to the original URL with `tabs.update`.
+4. Observe only the exact destination tab's top-level `webNavigation.onCompleted` / `onErrorOccurred` events (listeners registered at background startup).
+5. On completion, durably record the `completed` outcome, then close the source tab.
+6. On navigation failure, destination disappearance, or background restart, record the outcome as `failed` and preserve the source tab.
+7. Do not treat a completed navigation as proof of successful website authentication.
+8. If source removal fails, leave both tabs open and report the error.
+9. A per-profile lock serializes switch initiation against failing pending switches for a profile that is being deleted, so a delete cannot slip between destination creation and the persisted pending record.
 
-The implementation must handle event races by checking the destination tab's current state after registering listeners.
+The implementation must handle event races by checking the destination tab's current state after registering listeners. Pending-switch records contain tab ids only, never URLs.
 
 ## 11. Delete lifecycle
 

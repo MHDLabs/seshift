@@ -101,7 +101,7 @@ No temporary extension, proof-of-concept, or separate API experiment is part of 
   captured. See `docs/AMO.md`.
 - [ ] Submit to Mozilla Add-ons and resolve review findings.
 
-**Validation (Phase 4, partial — commit TBD):** 94 Vitest tests pass
+**Validation (Phase 4, partial, commit 529d1bc):** 94 Vitest tests pass
 (6 files), type checking passes, production build succeeds, and
 `web-ext lint` reports 0 errors / 0 warnings on `dist/`. The
 real-Firefox harness (`scripts/integration/run.mjs`, WebDriver BiDi,

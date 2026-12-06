@@ -54,6 +54,24 @@ Phase 0 is completed through review of official Mozilla documentation and writte
 
 The `webNavigation` permission is included, narrowly, to distinguish completed from failed destination navigations during Switch Current Tab. `tabs.onUpdated` cannot make that distinction reliably. Use is limited to in-progress switches, the exact destination tab, and top-level frames; URLs are never stored or transmitted. See the architecture document for the full justification.
 
+### D-014: webNavigation event semantics for Switch Current Tab
+
+Real-Firefox integration testing (December 2026) showed that a
+failed destination navigation is not reliably signalled by
+`onErrorOccurred` alone: Firefox loads an error document
+(`about:neterror` / `about:certerror`) in the destination tab, and
+that document's load completes with an `onCompleted` event. Treating
+any top-level completion as success closed the source tab for a page
+that never loaded. The switch handler therefore fails the switch on
+error-document completions, ignores non-http(s) completions (the
+destination's initial `about:blank` load), ignores non-http(s) error
+events, and ignores `NS_BINDING_ABORTED` error events, which Firefox
+reports routinely when the blank destination is navigated to the
+target URL and which are always superseded by the target
+navigation's own outcome. Only an http(s) top-level completion
+counts as success; redirects stay http(s). Event URLs are used for
+this classification only and are never stored or logged.
+
 ### D-012: Firefox 153.0 minimum
 
 The minimum supported browser is Firefox Desktop 153.0. The same baseline covers Firefox Stable 153+ and ESR 153+. This allows Seshift to use the documented `contextualIdentities.getSupportedColors()` and `getSupportedIcons()` APIs without a legacy hardcoded-value fallback. Firefox ESR 115 and earlier are unsupported.

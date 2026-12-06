@@ -286,7 +286,46 @@ export class SwitchService {
     }
     const pending = await this.getPending(pendingId);
     if (!pending || pending.outcome !== "navigating") return;
+    if (kind === "error") {
+      // The destination starts as about:blank and is then navigated to
+      // the target URL; aborting that initial blank load fires an error
+      // event for a non-http(s) URL. That is the setup sequence, not a
+      // failed target navigation, so it must not fail the switch.
+      if (!details.url.startsWith("http://") && !details.url.startsWith("https://")) return;
+      // Firefox also reports NS_BINDING_ABORTED (error code 2152398850)
+      // for a navigation that was superseded by another navigation in
+      // the same tab. That happens routinely when the blank destination
+      // is navigated to the target URL: the aborted event is followed
+      // by the target navigation's own completion event. Failing on it
+      // would discard the source tab's replacement for a navigation
+      // that then succeeds, so aborted events are ignored and the
+      // switch waits for the superseding navigation's outcome. A
+      // genuinely failed target navigation reports a different error
+      // (for example a DNS or connection error) for the http(s) URL.
+      const errorText = details.error ?? "";
+      if (errorText.includes("2152398850") || /abort/i.test(errorText)) return;
+      await this.failPending(pending, "The destination navigation failed. Your current tab was left open.");
+      return;
+    }
     if (kind === "completed") {
+      // Firefox loads an error document (about:neterror, about:certerror)
+      // in the destination tab when the target navigation fails, and
+      // that error document's load completes with an onCompleted event.
+      // Treating any top-level completion as success would close the
+      // source tab even though the site never loaded. Error documents
+      // are unambiguous failures. Other non-http(s) completions, such
+      // as the destination's initial about:blank load, are ignored:
+      // the destination starts blank, so that load may complete
+      // before the real navigation begins. Only an http(s) completion
+      // counts as success; legitimate redirects stay http(s), so they
+      // are unaffected. The event URL is used, never stored or logged.
+      if (details.url.startsWith("about:neterror") || details.url.startsWith("about:certerror")) {
+        await this.failPending(pending, "The destination page failed to load. Your current tab was left open.");
+        return;
+      }
+      if (!details.url.startsWith("http://") && !details.url.startsWith("https://")) {
+        return;
+      }
       await this.completePending(pending);
     } else {
       await this.failPending(pending, "The destination navigation failed. Your current tab was left open.");

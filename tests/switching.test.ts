@@ -119,6 +119,52 @@ describe("switching", () => {
     expect(after.pendingSwitches[0]?.outcome).toBe("completed");
   });
 
+  it("preserves the source when the destination loads an error page", async () => {
+    const { apis, switching, profile, source, db } = await setup();
+    const promise = switching.switchReplace({ profileId: profile.id, sourceTab: source });
+    const destId = await waitForPending(db);
+    await switching.handleNavigation({ tabId: destId, url: "about:neterror?e=connectionFailure&u=https://github.com/", frameId: 0, timeStamp: Date.now() }, "completed");
+    await expect(promise).rejects.toThrow("left open");
+    expect(apis.tabList.find((t) => t.id === source.id)).toBeDefined();
+    const after = await db.load();
+    expect(after.pendingSwitches[0]?.outcome).toBe("failed");
+  });
+
+  it("ignores an NS_BINDING_ABORTED error superseded by the real navigation", async () => {
+    const { apis, switching, profile, source, db } = await setup();
+    const promise = switching.switchReplace({ profileId: profile.id, sourceTab: source });
+    const destId = await waitForPending(db);
+    await switching.handleNavigation({ tabId: destId, url: "https://github.com/mhdlabs", frameId: 0, timeStamp: Date.now(), error: "Error code 2152398850" }, "error");
+    expect((await db.load()).pendingSwitches[0]?.outcome).toBe("navigating");
+    apis.emitNavigation(destId, "completed", "https://github.com/mhdlabs");
+    await promise;
+    expect((await db.load()).pendingSwitches[0]?.outcome).toBe("completed");
+  });
+
+  it("ignores an aborted about:blank load error", async () => {
+    const { apis, switching, profile, source, db } = await setup();
+    const promise = switching.switchReplace({ profileId: profile.id, sourceTab: source });
+    const destId = await waitForPending(db);
+    await switching.handleNavigation({ tabId: destId, url: "about:blank", frameId: 0, timeStamp: Date.now() }, "error");
+    expect((await db.load()).pendingSwitches[0]?.outcome).toBe("navigating");
+    apis.emitNavigation(destId, "completed", "https://github.com/mhdlabs");
+    await promise;
+    expect((await db.load()).pendingSwitches[0]?.outcome).toBe("completed");
+  });
+
+  it("does not treat the destination about:blank load as success", async () => {
+    const { apis, switching, profile, source, db } = await setup();
+    const promise = switching.switchReplace({ profileId: profile.id, sourceTab: source });
+    const destId = await waitForPending(db);
+    await switching.handleNavigation({ tabId: destId, url: "about:blank", frameId: 0, timeStamp: Date.now() }, "completed");
+    // Still navigating: the real completion arrives next.
+    expect((await db.load()).pendingSwitches[0]?.outcome).toBe("navigating");
+    apis.emitNavigation(destId, "completed", "https://github.com/mhdlabs");
+    await promise;
+    const after = await db.load();
+    expect(after.pendingSwitches[0]?.outcome).toBe("completed");
+  });
+
   it("preserves the source when the destination tab disappears", async () => {
     const { apis, switching, profile, source, db } = await setup();
     const promise = switching.switchReplace({ profileId: profile.id, sourceTab: source });

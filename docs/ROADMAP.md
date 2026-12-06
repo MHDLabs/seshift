@@ -76,18 +76,45 @@ No temporary extension, proof-of-concept, or separate API experiment is part of 
 **Goal:** verify the actual implementation against Firefox behavior and prepare a reviewable release.
 
 - [ ] Run integration tests on Firefox Stable 153+ and ESR 153+.
-- [ ] Verify independent container sessions and tab creation with `cookieStoreId`.
+  ESR 153.8.0 tested (23/23 harness checks, 6 December 2026); Stable
+  was not available in the test environment and is not claimed.
+- [x] Verify independent container sessions and tab creation with `cookieStoreId`.
 - [ ] Verify create/delete behavior, including the actual cleanup performed by Firefox; do not promise secure or forensic erasure.
+  Create/delete verified in Firefox; actual cleanup after identity
+  removal is not investigated (P-001) and no erasure is promised.
 - [ ] Verify Firefox restart, event-page suspension/restart, multiple windows, OAuth redirects, and missing containers.
+  OAuth redirects and missing containers verified in Firefox;
+  restart, suspension/restart, and multiple windows are covered by
+  unit tests only and were not run in Firefox.
 - [ ] Verify behavior when the user disables Container Tabs.
-- [ ] Document Private Browsing and Never Remember History limitations; do not add support implicitly.
-- [ ] Verify no cookie or credential access is implemented.
-- [ ] Inspect the final permission set and manifest metadata.
-- [ ] Run unit and Firefox integration tests.
-- [ ] Run `web-ext lint` on the release package.
-- [ ] Review privacy and security documentation against the actual code.
+  Not run in Firefox; error presentation is unit-tested.
+- [x] Document Private Browsing and Never Remember History limitations; do not add support implicitly.
+- [x] Verify no cookie or credential access is implemented.
+- [x] Inspect the final permission set and manifest metadata.
+- [x] Run unit and Firefox integration tests.
+- [x] Run `web-ext lint` on the release package.
+- [x] Review privacy and security documentation against the actual code.
 - [ ] Prepare AMO listing text, screenshots, support URL, and source package.
+  Listing text, support URL, and source package are prepared; the
+  popup screenshot is outstanding (headless Firefox does not render
+  extension popup panels) and the options-page screenshot is
+  captured. See `docs/AMO.md`.
 - [ ] Submit to Mozilla Add-ons and resolve review findings.
+
+**Validation (Phase 4, partial — commit TBD):** 94 Vitest tests pass
+(6 files), type checking passes, production build succeeds, and
+`web-ext lint` reports 0 errors / 0 warnings on `dist/`. The
+real-Firefox harness (`scripts/integration/run.mjs`, WebDriver BiDi,
+disposable profile) passed 23/23 checks on Firefox ESR 153.8.0,
+twice, including session separation, both switch modes, destination
+failure preserving the source, deletion, external removal, unknown
+containers, and same-tab redirects. Integration testing found and
+fixed a real destination-failure bug (error-document completions
+treated as success) and an `NS_BINDING_ABORTED` race in
+`src/switching.ts` (decision D-014). Phase 4 is NOT complete:
+Firefox Stable, restart/suspension/multiple-window runs, disabled
+containers, and actual cleanup investigation were not performed,
+the popup screenshot is outstanding, and AMO submission is pending.
 
 **Exit gate:** all product acceptance criteria pass on the supported Firefox baseline and the AMO submission is review-ready.
 

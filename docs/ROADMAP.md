@@ -38,7 +38,7 @@ No temporary extension, proof-of-concept, or separate API experiment is part of 
 
 **Exit gate:** the core engine is implemented, state survives background suspension/restart, and no operation touches an unowned Firefox container.
 
-**Validation (Phase 1):** implemented in `src/siteKey.ts`, `src/db.ts`, `src/profiles.ts`, `src/background.ts`. 90 tests passed in total across the site-key, storage, lifecycle, switching, background, and UI suites, type checking passed, production build succeeded, `web-ext lint` passed with 0 errors and 0 warnings. State is recovered through `browser.storage.local` on every background wake; no test or code path deletes or adopts an unowned container. No cookie or credential access exists in the code.
+**Validation (Phase 1, commit eea0cf1):** implemented in `src/siteKey.ts`, `src/db.ts`, `src/profiles.ts`, `src/background.ts`. 90 tests passed in total across the site-key, storage, lifecycle, switching, background, and UI suites, type checking passed, production build succeeded, `web-ext lint` passed with 0 errors and 0 warnings. State is recovered through `browser.storage.local` on every background wake; no test or code path deletes or adopts an unowned container. No cookie or credential access exists in the code.
 
 ## Phase 2: Switching
 
@@ -53,7 +53,7 @@ No temporary extension, proof-of-concept, or separate API experiment is part of 
 
 **Exit gate:** switching cannot silently discard the source tab.
 
-**Validation (Phase 2):** implemented in `src/switching.ts` with persisted pending switches, `about:blank` destination creation, top-level `webNavigation` completion/error handling, and a per-profile initiation lock. 16 focused switching tests passed, covering both modes, navigation failure, aborted/destination-disappeared cases, source-removal failure, multiple windows and simultaneous switches, event ordering/duplicates, restart recovery, stale pending switches, and deletion during a switch. Real-Firefox verification is a Phase 4 item and was not claimed here.
+**Validation (Phase 2, commit eea0cf1):** implemented in `src/switching.ts` with persisted pending switches, `about:blank` destination creation, top-level `webNavigation` completion/error handling, and a per-profile initiation lock. 16 focused switching tests passed, covering both modes, navigation failure, aborted/destination-disappeared cases, source-removal failure, multiple windows and simultaneous switches, event ordering/duplicates, restart recovery, stale pending switches, and deletion during a switch. Real-Firefox verification is a Phase 4 item and was not claimed here.
 
 ## Phase 3: Minimal UI
 
@@ -69,7 +69,7 @@ No temporary extension, proof-of-concept, or separate API experiment is part of 
 
 **Exit gate:** all primary actions are understandable, keyboard-accessible, and recover cleanly from errors.
 
-**Validation (Phase 3):** implemented in `src/popup.ts`, `src/options.ts`, `src/ui-common.ts`, `src/popup.html`, `src/options.html`, `src/ui.css` using native HTML/CSS only. 10 jsdom UI tests passed, covering popup rendering and current-site filtering, profile creation, switch-error presentation, manager search, delete confirmation with tab count, and settings persistence. Accessibility is provided by semantic HTML, native controls, visible focus states, labels, and `aria-live` status/error regions; no automated screen-reader run was performed (see Phase 4).
+**Validation (Phase 3, commit eea0cf1):** implemented in `src/popup.ts`, `src/options.ts`, `src/ui-common.ts`, `src/popup.html`, `src/options.html`, `src/ui.css` using native HTML/CSS only. 10 jsdom UI tests passed, covering popup rendering and current-site filtering, profile creation, switch-error presentation, manager search, delete confirmation with tab count, and settings persistence. Accessibility is provided by semantic HTML, native controls, visible focus states, labels, and `aria-live` status/error regions; no automated screen-reader run was performed (see Phase 4).
 
 ## Phase 4: Integration, stability, privacy, and release preparation
 

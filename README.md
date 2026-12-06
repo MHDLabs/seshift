@@ -16,7 +16,7 @@
   <a href="docs/RESEARCH.md">Research</a>
 </p>
 
-> **Status:** Planning and technical validation. No working extension has been released yet.
+> **Status:** Documentation-based technical validation is complete. Implementation has not started.
 
 Seshift helps you keep multiple accounts for the same website in separate Firefox containers and switch between them without repeatedly signing out.
 
@@ -32,7 +32,7 @@ A profile is associated with one website key. Website keys use the registrable d
 
 ## Product boundaries
 
-- Firefox Desktop only.
+- Firefox Desktop 153.0 or later (Stable and ESR).
 - No Chrome, Chromium, Safari, or Firefox Android support in the initial scope.
 - No cloud account, backend, telemetry, analytics, or synchronization.
 - No password manager and no credential capture.
@@ -45,7 +45,7 @@ Firefox containers separate browser storage such as cookies between containers. 
 
 | Area | Decision |
 |---|---|
-| Browser | Firefox Desktop |
+| Browser | Firefox Desktop 153.0+ (Stable and ESR) |
 | Website identity | Registrable domain; private suffixes count |
 | New profile | Fresh, empty container; sign in again |
 | Delete profile | Close its tabs, then remove its Firefox container |
@@ -54,6 +54,8 @@ Firefox containers separate browser storage such as cookies between containers. 
 | Storage | `browser.storage.local` for metadata |
 | Network | No host permissions or remote service |
 | License | GPL-3.0-only |
+
+Phase 0 was completed through review of official Mozilla documentation. No disposable prototype was built. Runtime integration tests will be added alongside implementation and release validation.
 
 See [Product specification](docs/PRODUCT.md) for the complete behavior and acceptance criteria.
 
@@ -77,4 +79,3 @@ Read [AGENTS.md](AGENTS.md) before changing the project.
 ## License
 
 Seshift is licensed under the [GNU General Public License v3.0 only](LICENSE).
-

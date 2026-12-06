@@ -39,7 +39,7 @@ A new branch, loop, parser, state transition, or security-sensitive path needs a
 
 If a deliberate shortcut has a known limit, document it in this form:
 
-\`shortcut: <the limit>, <when to upgrade>\`
+`shortcut: <the limit>, <when to upgrade>`
 
 Comments explain why, not what.
 
@@ -57,7 +57,7 @@ Comments explain why, not what.
 
 ## Repository workflow
 
-- Work on \`main\` by default unless the user explicitly requests a separate branch.
+- Work on `main` by default unless the user explicitly requests a separate branch.
 - Do not create releases, tags, or unnecessary CI workflows unless requested.
 - Keep dependencies and build tooling minimal.
 - Keep the English README and Persian README in sync when product behavior changes.

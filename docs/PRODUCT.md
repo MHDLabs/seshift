@@ -225,7 +225,7 @@ The MVP is not complete until all of these are verified:
 - A failed container removal preserves profile metadata.
 - A manually removed container is shown as missing.
 - Unknown Firefox containers are never modified or deleted.
-- OAuth redirects remain within the selected container.
+- Same-tab OAuth redirects remain in the selected container; popup and new-window authentication flows are tested or documented as limitations.
 - The extension works with supported Firefox Stable and ESR versions selected by the technical validation phase.
 - No credentials, cookies, or browsing data are transmitted or stored by Seshift.
 - The AMO package passes linting and review requirements.

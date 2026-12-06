@@ -215,7 +215,7 @@ The MVP is not complete until all of these are verified:
 
 - Two profiles for the same registrable domain have independent sessions.
 - Creating a profile never copies an existing session.
-- Profiles survive a Firefox restart.
+- Profiles survive a Firefox restart when Firefox's own privacy and clear-on-exit settings preserve container data.
 - Subdomains map to the same registrable-domain key.
 - Private suffix tenants remain separate.
 - Localhost and IP origins remain distinct when their origins differ.

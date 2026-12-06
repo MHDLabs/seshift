@@ -56,6 +56,7 @@ No host permissions or all-sites content access are intended.
 - A container is not restricted to one domain. If the user navigates to another website inside a Seshift profile, that website may store data in the same container.
 - A completed page navigation does not prove that a website login succeeded.
 - Private Browsing windows and Firefox's Never Remember History mode do not support the normal container workflow.
+- Session persistence is subject to Firefox's own privacy, cookie-retention, and clear-on-exit settings.
 - Seshift does not promise forensic or secure deletion of browser data. Firefox's exact cleanup behavior must be tested and accurately described.
 
 ## Changes to this policy

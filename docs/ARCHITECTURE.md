@@ -6,11 +6,24 @@ Use Firefox's native contextual identities as the session boundary. Keep Seshift
 
 Do not build a parallel cookie store, authentication layer, or generic browser abstraction.
 
-## 2. Runtime
+## 2. Runtime and compatibility
 
 Target: Firefox Desktop WebExtension, Manifest V3.
 
-Firefox's MV3 background implementation uses background scripts/event pages. Do not assume a Chromium-style MV3 service worker. The manifest should use Firefox's supported `background.scripts` form and must be tested on the chosen Firefox baseline.
+**Minimum supported version: Firefox 153.0.** This baseline is selected from the documented API surface, not from a prototype test:
+
+- Firefox 153+ provides `contextualIdentities.getSupportedColors()` and `getSupportedIcons()`.
+- Firefox 153 is also the current ESR baseline recorded for this project, so one build can target Stable 153+ and ESR 153+.
+- Firefox ESR 115 and older versions are outside the supported range.
+
+Revisit this minimum only when Mozilla changes the relevant APIs or the project intentionally changes its compatibility policy.
+
+Firefox's MV3 background implementation uses background scripts/event pages. Do not assume a Chromium-style MV3 service worker. Use Firefox's supported `background.scripts` form. MV3 event pages may be unloaded while idle, so:
+
+- Register API event listeners synchronously at the top level.
+- Persist durable operation state in `browser.storage.local`.
+- Do not rely on module globals or timers surviving suspension.
+- Make create, switch, and delete operations recoverable after background restart.
 
 The extension has three small surfaces:
 
@@ -48,7 +61,7 @@ Expected manifest permissions:
 - `contextualIdentities`
 - `cookies`
 
-Why `cookies` is present: Firefox requires it when `tabs.create()` is given a `cookieStoreId`. Seshift does not need to call the Cookies API or read cookie values.
+Why `cookies` is present: Firefox requires it when `tabs.create()` is given a `cookieStoreId`. Seshift does not call the Cookies API and does not read or write cookie values.
 
 Why `activeTab` is present: it grants temporary access to the active tab after the user invokes the extension, allowing Seshift to read the current URL without broad site access.
 
@@ -60,17 +73,19 @@ Do not request:
 
 The exact permission set must be checked against the built extension and AMO review before release.
 
+If the user disables Firefox Container Tabs (for example through the relevant preference), contextual-identity API calls can reject. Surface a clear, recoverable unsupported/disabled-feature error; do not fall back to cookie handling or a different isolation mechanism.
+
 ## 5. Manifest requirements
 
 The eventual Manifest V3 file must include:
 
 - A stable `browser_specific_settings.gecko.id`.
+- `browser_specific_settings.gecko.strict_min_version: "153.0"`.
 - `browser_specific_settings.gecko.data_collection_permissions.required: ["none"]` because Seshift does not transmit collected data.
-- A tested `strict_min_version`, selected after the Firefox Stable and ESR technical spike.
 - Firefox background scripts, not a Chromium-only service worker.
 - No remote executable code.
 
-New AMO submissions have required the Gecko data collection declaration since November 3, 2025. Verify the current AMO rules again before submission.
+New AMO submissions have required the Gecko data collection declaration since November 3, 2025. Verify the current AMO rules again before submission. The manifest declaration must match the shipped behavior.
 
 ## 6. Site-key resolver
 
@@ -147,7 +162,7 @@ Never automatically adopt or delete an unknown container.
 
 ## 9. Create lifecycle
 
-Creation must survive a background restart without creating duplicate or orphaned identities.
+Creation must survive a background event-page suspension or restart without creating duplicate or orphaned identities.
 
 Minimal sequence:
 
@@ -160,7 +175,7 @@ Minimal sequence:
 
 If a failure occurs, retain enough state to reconcile. Roll back only an identity whose ownership is proven by the pending operation. Never delete an unrelated identity to make the database look clean.
 
-On startup, reconcile pending records against Firefox identities. If ownership cannot be proven, leave the record visible for manual recovery.
+On startup/event-page wake, reconcile pending records against Firefox identities. If ownership cannot be proven, leave the record visible for manual recovery.
 
 ## 10. Switch lifecycle
 
@@ -202,7 +217,7 @@ The implementation must handle event races by checking the destination tab's cur
 
 If removal fails, preserve the record for retry. A restart during deletion must not lead to deletion of another container.
 
-Do not use broad `browsingData.remove()` calls. Do not claim secure or forensic erasure based only on the identity removal API.
+Do not use broad `browsingData.remove()` calls. Do not claim secure or forensic erasure based only on the identity removal API. Actual Firefox cleanup behavior remains a release-validation item.
 
 ## 12. External changes and reconciliation
 
@@ -220,16 +235,15 @@ Pure tests:
 - Create/delete state transitions.
 - Switch failure handling.
 
-Firefox integration tests:
+Firefox integration tests, as part of implementation and release validation:
 
 - Create independent containers and open tabs in them.
 - Verify session separation through test pages.
 - Verify tab queries by `cookieStoreId`.
 - Verify deletion behavior and actual data cleanup.
-- Verify multiple windows and Firefox restart recovery.
+- Verify multiple windows and Firefox restart/event-page recovery.
 - Verify behavior when containers are disabled.
 - Verify Private Browsing and Never Remember History limitations.
-- Test supported Stable and ESR versions.
+- Test supported Stable and ESR versions (153+).
 
-Do not mark an API behavior as verified from a mock alone.
-
+Documentation review establishes the intended API contract; it does not substitute for these runtime integration tests.

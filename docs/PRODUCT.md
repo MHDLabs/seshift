@@ -33,7 +33,7 @@ The user is expected to sign in to each new profile manually.
 
 ### MVP includes
 
-- Firefox Desktop only.
+- Firefox Desktop 153.0 or later, including Stable and ESR channels.
 - Multiple named profiles for the same website.
 - One website key per profile.
 - Fresh, empty Firefox container for every new profile.
@@ -50,6 +50,7 @@ The user is expected to sign in to each new profile manually.
 ### Explicitly out of scope
 
 - Chrome, Chromium, Safari, and Firefox Android.
+- Firefox versions earlier than 153.0, including ESR 115.
 - Cloud services, accounts, remote storage, and sync.
 - Password manager, autofill, credential storage, or authentication interception.
 - Cookie/session export, import, cloning, or migration.
@@ -168,7 +169,7 @@ If the Firefox removal fails, retain the metadata and show a retryable error. If
 
 Seshift must not use a broad browsing-data deletion call that could affect other containers.
 
-The product must not promise forensic or secure erasure. The exact data-cleanup behavior of Firefox identity removal must be tested and documented before release.
+The product must not promise forensic or secure erasure. The official API documents contextual identity removal but does not guarantee forensic removal of every storage artifact. Runtime cleanup behavior must be checked before release and accurately described.
 
 ## 10. Missing and external containers
 
@@ -226,7 +227,6 @@ The MVP is not complete until all of these are verified:
 - A manually removed container is shown as missing.
 - Unknown Firefox containers are never modified or deleted.
 - Same-tab OAuth redirects remain in the selected container; popup and new-window authentication flows are tested or documented as limitations.
-- The extension works with supported Firefox Stable and ESR versions selected by the technical validation phase.
+- The extension supports Firefox Desktop Stable 153+ and ESR 153+.
 - No credentials, cookies, or browsing data are transmitted or stored by Seshift.
 - The AMO package passes linting and review requirements.
-

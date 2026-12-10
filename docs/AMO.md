@@ -57,11 +57,11 @@ Use only tags that accurately describe the current release. Do not add unrelated
 
 The AMO listing is publicly available. Keep screenshots and other listing assets as genuine captures of the shipped extension; do not substitute mockups or images of a page opened as a normal tab for an actual popup capture.
 
-### Icon direction
+### Icon
 
-The current toolbar icon is a simple letterform-style mark. A future replacement should use a distinctive, text-free symbol that communicates separate profiles and switching at small sizes. Keep the visual language consistent between the packaged extension icon and the AMO listing icon.
+The packaged extension now uses the new Seshift profile-switching mark as an optimized SVG. The same vector asset is used for the toolbar action and the extension icon declarations.
 
-Note: the packaged icon and the listing artwork are separate publishing surfaces. Updating the icon in the extension package requires a new submitted version; updating the listing artwork is handled in the AMO product-page editor.
+The packaged icon and the AMO listing artwork are separate publishing surfaces. Updating the icon in the extension package requires a new submitted version; updating the listing artwork is handled in the AMO product-page editor.
 
 ### Screenshot plan
 
@@ -76,13 +76,14 @@ Use concise captions that explain the benefit of each screenshot. Do not fabrica
 
 ## Source package
 
-The AMO source package is the repository source at the release commit, excluding `node_modules/`, `dist/`, and `web-ext-artifacts/`. Build it with `npm install && npm run build`; the release package is produced by `npm run package` (`web-ext build` from `dist/`).
+The AMO source package is the repository source at the release commit, excluding `node_modules/`, `dist/`, and `web-ext-artifacts/`. Build it with `npm ci && npm run build`; the release package is produced by `npm run package` (`web-ext build` from `dist/`).
 
 ## Release record
 
 | Field | Value |
 |---|---|
-| Version | 1.0.0 |
+| Version | 1.0.0 (published) |
+| Next packaged version | 1.0.1 (GitHub release workflow) |
 | Public listing | https://addons.mozilla.org/addon/seshift/ |
 | AMO reference | Addon#3155971 |
 | Automated screening | Passed |

@@ -12,26 +12,39 @@ This document records the listing copy and publication status for the shipped Se
 
 ## Short description (English)
 
-Switch accounts. Keep sessions separate.
+Keep multiple accounts separate. Switch between them effortlessly with Firefox Containers.
 
 ## Full description (English)
 
-Seshift helps you keep multiple accounts for the same website in separate Firefox containers and switch between them without repeatedly signing out.
+**One website. Multiple accounts. No more signing out and back in.**
 
-- Create named profiles for the current website. Every profile gets a fresh, empty Firefox container. You sign in manually in the new tab; Seshift never copies cookies, passwords, or session data.
-- Switch in a new tab, or replace the current tab only after the destination has loaded. If the destination cannot be created or its navigation fails, your current tab is left open.
-- Manage all profiles in one place: rename them, change their supported color and icon, search by website or name, and delete them. Deleting closes only the tabs in that profile's container, then removes the container.
-- If a container is removed outside Seshift, its profile is shown as missing instead of being silently deleted. You can recreate its container or remove the profile record.
-- Everything stays local in Firefox. There is no account, backend, cloud sync, telemetry, or analytics.
+Seshift makes managing multiple accounts on the same website simple. Create separate account profiles, each backed by its own fresh Firefox Container, and switch between them whenever you need.
 
-Websites are identified by their registrable domain (Public Suffix List, including private suffixes), so subdomains of the same site share a profile list while tenants such as `user.github.io` stay separate. Localhost and IP addresses use a normalized origin key.
+**What you can do:**
 
-Limits, stated plainly: Firefox containers separate browser storage, but they do not hide your IP address or browser fingerprint, and a container is not restricted to one website. Seshift does not promise forensic erasure of data when a container is removed.
+- **Create separate profiles:** Give each account its own named profile and independent Firefox Container.
+- **Switch accounts quickly:** Open an account in a new tab or replace your current tab after the destination loads.
+- **Stay organized:** Search, rename, customize, and manage your profiles in one place.
+- **Recover missing profiles:** Recreate a profile's container if it was removed outside Seshift.
+- **Keep things local:** Profile metadata stays in Firefox. No cloud account, backend, analytics, or telemetry.
+
+**Privacy by design**
+
+Seshift does not read, copy, export, or store your passwords, cookies, or authentication tokens. You sign in yourself inside each new container.
+
+**A note about Firefox Containers**
+
+Containers separate browser storage, such as cookies, between browsing contexts. They do not hide your IP address or browser fingerprint, and they are not a VPN or proxy.
+
+**Built for Firefox Desktop.** Requires Firefox 153.0 or later.
 
 ## Categories and tags
 
-- Category: Privacy & Security (primary); Productivity (secondary, if the form allows one secondary category).
-- Tags: containers, accounts, profiles, multi-account, session.
+- Primary category: Privacy & Security.
+- Optional secondary category: Productivity, only if AMO offers it as a suitable category for this listing.
+- Suggested tags: `multi-account`, `firefox containers`, `account switcher`, `session management`, `multiple profiles`, `privacy`, `productivity`.
+
+Use only tags that accurately describe the current release. Do not add unrelated or speculative keywords.
 
 ## Support and source
 
@@ -44,7 +57,22 @@ Limits, stated plainly: Firefox containers separate browser storage, but they do
 
 The AMO listing is publicly available. Keep screenshots and other listing assets as genuine captures of the shipped extension; do not substitute mockups or images of a page opened as a normal tab for an actual popup capture.
 
-For future listing updates, capture assets from the real extension build in a headed Firefox session where popup rendering is available. Record the capture date and tested Firefox version when assets are replaced.
+### Icon direction
+
+The current toolbar icon is a simple letterform-style mark. A future replacement should use a distinctive, text-free symbol that communicates separate profiles and switching at small sizes. Keep the visual language consistent between the packaged extension icon and the AMO listing icon.
+
+Note: the packaged icon and the listing artwork are separate publishing surfaces. Updating the icon in the extension package requires a new submitted version; updating the listing artwork is handled in the AMO product-page editor.
+
+### Screenshot plan
+
+Capture genuine screenshots from the actual extension in a headed Firefox session. Recommended target: 1280×800 (1.6:1). Prioritize these views:
+
+1. The popup showing multiple profiles for one website.
+2. Creating or customizing a profile, including its name, color, and icon.
+3. The account-switching flow showing the destination opening in its own container.
+4. The options or profile-management view, if it communicates useful functionality not already shown.
+
+Use concise captions that explain the benefit of each screenshot. Do not fabricate UI, account data, or capabilities. Record the capture date and tested Firefox version when assets are replaced.
 
 ## Source package
 
@@ -60,4 +88,3 @@ The AMO source package is the repository source at the release commit, excluding
 | Automated screening | Passed |
 | Approval | Tentative |
 | Public availability | Confirmed by Mozilla notification |
-

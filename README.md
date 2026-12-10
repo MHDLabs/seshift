@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <a href="https://addons.mozilla.org/addon/seshift/">Install from Firefox Add-ons</a> ·
+  <a href="https://addons.mozilla.org/addon/seshift/"><img src="https://img.shields.io/badge/Get_it_on-Firefox_Add--ons-FF7139?logo=firefoxbrowser&logoColor=white" alt="Get Seshift on Firefox Add-ons"></a> ·
   <a href="docs/PRODUCT.md">Product</a> ·
   <a href="docs/ARCHITECTURE.md">Architecture</a> ·
   <a href="docs/ROADMAP.md">Roadmap</a> ·

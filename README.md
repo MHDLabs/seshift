@@ -9,7 +9,6 @@
 </p>
 
 <p align="center">
-  <a href="README-fa.md">فارسی</a> ·
   <a href="docs/PRODUCT.md">Product</a> ·
   <a href="docs/ARCHITECTURE.md">Architecture</a> ·
   <a href="docs/ROADMAP.md">Roadmap</a> ·

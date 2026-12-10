@@ -1,6 +1,6 @@
 # Release process
 
-Seshift uses version tags to trigger GitHub Actions. Pushing a tag matching `v*` runs the release workflow, validates the tag against `package.json`, runs the project checks, builds the Firefox extension, and attaches the resulting ZIP to a GitHub Release.
+Seshift uses version tags to trigger GitHub Actions. Pushing a tag matching `v*` runs the release workflow, validates the tag against `package.json`, runs the project checks, builds the Firefox extension, and attaches the resulting ZIP to a GitHub Release. The WebExtension build/lint step runs before the package-content lint because the latter inspects the generated `dist/` directory.
 
 ## Prepare a release
 

@@ -1,6 +1,6 @@
 {
   "name": "seshift",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Switch accounts. Keep sessions separate. A small, local-first Firefox extension for managing multiple independent account profiles for the same website.",
   "license": "GPL-3.0-only",
   "type": "module",

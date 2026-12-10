@@ -9,30 +9,34 @@
 </p>
 
 <p align="center">
+  <a href="https://addons.mozilla.org/addon/seshift/">Install from Firefox Add-ons</a> ·
   <a href="docs/PRODUCT.md">Product</a> ·
   <a href="docs/ARCHITECTURE.md">Architecture</a> ·
   <a href="docs/ROADMAP.md">Roadmap</a> ·
   <a href="docs/RESEARCH.md">Research</a>
 </p>
 
-> **Status:** Implemented. Phases 1–3 are complete and tested (see [Roadmap](docs/ROADMAP.md)). Real-Firefox integration testing and Mozilla Add-ons submission (Phase 4) are in progress; the extension has not been released yet.
+> **Status:** Publicly available on Mozilla Add-ons as version **1.0.0**. The submission passed automated screening and is tentatively approved; Mozilla may perform additional human review later. See [release status](docs/ROADMAP.md).
 
 Seshift helps you keep multiple accounts for the same website in separate Firefox containers and switch between them without repeatedly signing out.
 
-## What we are building
+## What it does
 
 - Create multiple named account profiles for one website.
 - Give every profile a **fresh Firefox container** with an independent browser session.
 - Open an account in a new tab, or replace the current tab after the destination navigation completes.
+- Manage profiles, search them, rename them, and change their supported color and icon.
+- Recover a profile whose Firefox container was removed outside Seshift.
 - Keep profile metadata locally in Firefox.
-- Let Firefox own cookies and other container data. Seshift does not read, export, copy, or store credentials or session cookies.
+
+Firefox owns cookies and other container data. Seshift does not read, export, copy, or store credentials or session cookies.
 
 A profile is associated with one website key. Website keys use the registrable domain (Public Suffix List, including private suffixes), with an origin-based fallback for localhost and IP addresses.
 
 ## Product boundaries
 
 - Firefox Desktop 153.0 or later (Stable and ESR).
-- No Chrome, Chromium, Safari, or Firefox Android support in the initial scope.
+- No Chrome, Chromium, Safari, or Firefox Android support.
 - No cloud account, backend, telemetry, analytics, or synchronization.
 - No password manager and no credential capture.
 - No proxy, VPN, IP masking, or fingerprint protection.
@@ -54,9 +58,14 @@ Firefox containers separate browser storage such as cookies between containers. 
 | Network | No host permissions or remote service |
 | License | GPL-3.0-only |
 
-Phase 0 was completed through review of official Mozilla documentation. No disposable prototype was built. Runtime integration tests will be added alongside implementation and release validation.
+## Release and validation
 
-See [Product specification](docs/PRODUCT.md) for the complete behavior and acceptance criteria.
+- **Published version:** 1.0.0
+- **Marketplace:** [Mozilla Add-ons — Seshift](https://addons.mozilla.org/addon/seshift/)
+- **Submission status:** passed automated screening; tentatively approved for public availability. Further Mozilla review may still occur.
+- **Maintainer-reported testing:** the maintainer reports that the outstanding functional and integration checks have since been completed successfully. See [integration testing](docs/INTEGRATION.md) for the recorded scope and evidence boundary.
+
+The extension is intentionally being kept small for its first release. The next product-design work is to evaluate usability improvements, a more modern visual presentation, and a carefully scoped set of useful options. No new feature or redesign is implied by the 1.0.0 release.
 
 ## Development
 

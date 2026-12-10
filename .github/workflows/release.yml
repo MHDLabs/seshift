@@ -45,11 +45,11 @@ jobs:
       - name: Type-check
         run: npm run typecheck
 
-      - name: Lint package
-        run: npm run lint
-
       - name: Validate WebExtension package
         run: npm run webext:lint
+
+      - name: Lint package
+        run: npm run lint
 
       - name: Build and package extension
         run: npm run package

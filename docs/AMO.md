@@ -39,36 +39,6 @@ they do not hide your IP address or browser fingerprint, and a container
 is not restricted to one website. Seshift does not promise forensic
 erasure of data when a container is removed.
 
-## Full description (Persian)
-
-Seshift به شما کمک می‌کند چند حساب برای یک وب‌سایت را در Containerهای
-جداگانهٔ Firefox نگه دارید و بدون خروج مکرر از حساب، بین آن‌ها جابه‌جا شوید.
-
-- برای وب‌سایت فعلی پروفایل‌های نام‌گذاری‌شده بسازید. هر پروفایل یک
-  Container تازه و خالی می‌گیرد و شما خودتان در تب جدید وارد حساب
-  می‌شوید؛ Seshift هیچ‌وقت Cookie، رمز عبور یا دادهٔ نشست را کپی نمی‌کند.
-- در تب جدید جابه‌جا شوید، یا فقط بعد از بارگذاری مقصد، تب فعلی را
-  جایگزین کنید. اگر مقصد ساخته نشود یا ناوبری آن شکست بخورد، تب فعلی
-  باز می‌ماند.
-- همهٔ پروفایل‌ها را در یک جا مدیریت کنید: تغییر نام، رنگ و آیکون،
-  جستجو بر اساس وب‌سایت یا نام، و حذف. حذف فقط تب‌های همان Container را
-  می‌بندد و سپس Container را حذف می‌کند.
-- اگر Containerای خارج از Seshift حذف شود، پروفایل آن به‌جای حذف
-  بی‌صدا، «گمشده» نمایش داده می‌شود و می‌توانید Container آن را
-  دوباره بسازید یا رکورد پروفایل را حذف کنید.
-- همه‌چیز به‌صورت محلی در Firefox می‌ماند. هیچ حساب کاربری، Backend،
-  Sync ابری، Telemetry یا Analyticsای وجود ندارد.
-
-وب‌سایت‌ها با دامنهٔ قابل‌ثبت (Public Suffix List، شامل Private Suffixها)
-شناخته می‌شوند؛ پس زیردامنه‌های یک سایت فهرست پروفایل مشترکی دارند، اما
-مستأجرهایی مثل `user.github.io` جدا می‌مانند. Localhost و آدرس‌های IP
-از کلید مبدأ نرمال‌شده استفاده می‌کنند.
-
-محدودیت‌ها، به‌صراحت: Containerهای Firefox داده‌های مرورگر را جدا
-می‌کنند، اما IP یا Fingerprint مرورگر را پنهان نمی‌کنند و Container به
-یک وب‌سایت محدود نیست. Seshift پاک‌سازی Forensic داده‌ها را هنگام حذف
-Container تضمین نمی‌کند.
-
 ## Categories and tags
 
 - Category: Privacy & Security (primary); Productivity (secondary, if the

@@ -65,6 +65,8 @@ Firefox containers separate browser storage such as cookies between containers. 
 - **Submission status:** passed automated screening; tentatively approved for public availability. Further Mozilla review may still occur.
 - **Maintainer-reported testing:** the maintainer reports that the outstanding functional and integration checks have since been completed successfully. See [integration testing](docs/INTEGRATION.md) for the recorded scope and evidence boundary.
 
+GitHub Releases are built automatically when a version tag is pushed. See [Release process](docs/RELEASING.md) for the exact versioning and tagging steps. The workflow runs tests, type-checking, package linting, and creates a ZIP ready for manual distribution or AMO submission. It does not submit releases to Mozilla Add-ons automatically.
+
 The extension is intentionally being kept small for its first release. The next product-design work is to evaluate usability improvements, a more modern visual presentation, and a carefully scoped set of useful options. No new feature or redesign is implied by the 1.0.0 release.
 
 ## Development
@@ -77,6 +79,7 @@ npm test        # Vitest unit and UI tests
 npm run typecheck
 npm run build   # production build into dist/
 npm run webext:lint  # web-ext lint against the built package
+npm run package # production ZIP in web-ext-artifacts/
 ```
 
 Load the built extension temporarily in Firefox via `about:debugging` → “This Firefox” → “Load Temporary Add-on”, choosing `dist/manifest.json`. Use a disposable Firefox profile for testing; never test deletion flows against a personal profile.
@@ -97,6 +100,7 @@ Read [AGENTS.md](AGENTS.md) before changing the project.
 - [Security model and reporting](docs/SECURITY.md)
 - [Decision log](docs/DECISIONS.md)
 - [Contributing](CONTRIBUTING.md)
+- [Release process](docs/RELEASING.md)
 
 ## License
 

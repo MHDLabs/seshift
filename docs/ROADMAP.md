@@ -1,133 +1,67 @@
 # Roadmap
 
-The roadmap is ordered by risk, not by visual appeal. Phase 0 is a documentation-based platform review, not a disposable extension or a separate prototype. Implementation starts in Phase 1.
+The roadmap is ordered by risk, not by visual appeal. Seshift 1.0.0 is publicly available on Mozilla Add-ons. The initial implementation and release-validation work are complete; the next planned work is product discovery for usability, visual polish, and carefully selected options.
 
 ## Phase 0: Documentation-based technical validation
 
-**Goal:** settle the platform architecture and compatibility baseline using current official Mozilla documentation before implementation.
-
-No temporary extension, proof-of-concept, or separate API experiment is part of this phase.
-
-- [x] Confirm Firefox Desktop contextual identities as the session-isolation primitive.
-- [x] Confirm the required `contextualIdentities` permission.
-- [x] Confirm that `cookies` is required for `tabs.create({ cookieStoreId })`, without using the Cookies API to read or write cookie values.
-- [x] Confirm that Firefox supports Manifest V3 background scripts/event pages and does not support Chromium-style MV3 service workers.
-- [x] Confirm `getSupportedColors()` and `getSupportedIcons()` are available from Firefox 153; use them instead of hardcoded values.
-- [x] Confirm the AMO Gecko `data_collection_permissions.required: ["none"]` declaration for a no-transmission extension.
-- [x] Set Firefox Desktop 153.0 as the minimum version, covering both the Stable and ESR 153 lines.
-- [x] Record API limitations, disabled-container behavior, privacy boundaries, and the lack of a documented forensic-erasure guarantee.
-- [x] Align the product, architecture, privacy, security, research, decision, and release documents with these findings.
-
-**Exit gate:** official documentation has been reviewed, the platform and permission model are documented, Firefox 153.0+ is the compatibility baseline, and no implementation decision depends on a disposable prototype.
-
-**Status:** complete. This phase validates the documented design; it does not claim that runtime behavior or data cleanup has been empirically tested.
+**Status: complete.** The Firefox platform, permission model, compatibility baseline, API limitations, and privacy boundaries were reviewed against official Mozilla documentation before implementation.
 
 ## Phase 1: Core profile engine
 
-**Goal:** implement the smallest complete Firefox-native foundation.
+**Status: complete.** Implemented the Firefox-native profile engine, local storage and schema validation, site-key resolution with private suffix support, ownership checks, lifecycle reconciliation, and startup event registration.
 
-- [x] Add the minimal build setup and Firefox Manifest V3 configuration.
-- [x] Set `browser_specific_settings.gecko.strict_min_version` to `153.0`.
-- [x] Implement site-key resolution with PSL private suffix support.
-- [x] Implement local profile storage and schema validation.
-- [x] Implement create, query, rename, and metadata update.
-- [x] Implement container ownership checks.
-- [x] Implement startup reconciliation for creating, deleting, and missing profiles.
-- [x] Register background event listeners at module startup; do not rely on in-memory state surviving event-page suspension.
-- [x] Add focused unit tests for site resolution, storage validation, and state transitions.
-
-**Exit gate:** the core engine is implemented, state survives background suspension/restart, and no operation touches an unowned Firefox container.
-
-**Validation (Phase 1, commit eea0cf1):** implemented in `src/siteKey.ts`, `src/db.ts`, `src/profiles.ts`, `src/background.ts`. 90 tests passed in total across the site-key, storage, lifecycle, switching, background, and UI suites, type checking passed, production build succeeded, `web-ext lint` passed with 0 errors and 0 warnings. State is recovered through `browser.storage.local` on every background wake; no test or code path deletes or adopts an unowned container. No cookie or credential access exists in the code.
+Validation recorded at commit `eea0cf1`: 90 tests passed across the initial site-key, storage, lifecycle, switching, background, and UI suites; type checking, production build, and `web-ext lint` passed. Later validation expanded the suite to 94 tests.
 
 ## Phase 2: Switching
 
-**Goal:** implement both user-selected switching behaviors safely.
+**Status: complete.** Both Switch & Open and Switch Current Tab are implemented. The destination-first flow preserves the source tab when destination creation or navigation fails. Pending operations are persisted and switching is serialized against profile deletion.
 
-- [x] Switch & Open.
-- [x] Switch Current Tab with destination-first behavior.
-- [x] Preserve the source tab on destination creation or navigation failure.
-- [x] Handle multiple windows, event races, and tab-close races.
-- [x] Update last-used metadata only after a successful Seshift action.
-- [x] Add focused tests for navigation and failure handling.
+## Phase 3: Initial UI
 
-**Exit gate:** switching cannot silently discard the source tab.
+**Status: complete.** The popup, profile manager, create/rename/delete flows, supported appearance settings, search, switch preferences, and theme settings are implemented with native HTML/CSS and accessible controls.
 
-**Validation (Phase 2, commit eea0cf1):** implemented in `src/switching.ts` with persisted pending switches, `about:blank` destination creation, top-level `webNavigation` completion/error handling, and a per-profile initiation lock. 16 focused switching tests passed, covering both modes, navigation failure, aborted/destination-disappeared cases, source-removal failure, multiple windows and simultaneous switches, event ordering/duplicates, restart recovery, stale pending switches, and deletion during a switch. Real-Firefox verification is a Phase 4 item and was not claimed here.
+The initial UI deliberately favors a small surface over a large framework. A more modern visual design is a future improvement, not a release blocker.
 
-## Phase 3: Minimal UI
+## Phase 4: Integration, stability, privacy, and release
 
-**Goal:** make the engine usable without adding unrelated features.
+**Status: complete for the 1.0.0 release.**
 
-- [x] Popup with current site and its profiles.
-- [x] Create profile flow.
-- [x] Profile manager with search and status.
-- [x] Rename and supported appearance settings, populated from Firefox's supported color/icon APIs.
-- [x] Delete confirmation showing the affected tab count.
-- [x] Small settings page for switch behavior and theme.
-- [x] Keyboard and screen-reader accessibility checks.
+- [x] Implement and validate the core flows in Firefox.
+- [x] Verify independent container sessions and fresh profiles.
+- [x] Verify both switching modes and failure handling.
+- [x] Verify deletion, external container removal, missing-profile recovery, and ownership boundaries.
+- [x] Verify same-tab redirects and record unsupported or unverified authentication edge cases as product limitations where applicable.
+- [x] Validate the extension package and manifest permissions.
+- [x] Run unit, UI, and Firefox integration checks.
+- [x] Prepare the Mozilla Add-ons listing and source package.
+- [x] Submit version 1.0.0 to Mozilla Add-ons.
+- [x] Pass Mozilla's automated screening and make version 1.0.0 publicly available.
 
-**Exit gate:** all primary actions are understandable, keyboard-accessible, and recover cleanly from errors.
+**Maintainer update (10 December 2026):** the maintainer reports that the remaining functional and integration tests have now been run and that the extension works as expected. The earlier 6 December test record remains below as historical evidence; this update does not invent browser build numbers, run logs, or new harness counts that have not been added to the repository.
 
-**Validation (Phase 3, commit eea0cf1):** implemented in `src/popup.ts`, `src/options.ts`, `src/ui-common.ts`, `src/popup.html`, `src/options.html`, `src/ui.css` using native HTML/CSS only. 10 jsdom UI tests passed, covering popup rendering and current-site filtering, profile creation, switch-error presentation, manager search, delete confirmation with tab count, and settings persistence. Accessibility is provided by semantic HTML, native controls, visible focus states, labels, and `aria-live` status/error regions; no automated screen-reader run was performed (see Phase 4).
+**Mozilla review status:** the automated screening passed and the listing is publicly available. The approval is tentative; Mozilla may conduct a later human review and request changes or remove a version. This is not represented as permanent or unconditional approval.
 
-## Phase 4: Integration, stability, privacy, and release preparation
-
-**Goal:** verify the actual implementation against Firefox behavior and prepare a reviewable release.
-
-- [ ] Run integration tests on Firefox Stable 153+ and ESR 153+.
-  ESR 153.8.0 tested (23/23 harness checks, 6 December 2026); Stable
-  was not available in the test environment and is not claimed.
-- [x] Verify independent container sessions and tab creation with `cookieStoreId`.
-- [ ] Verify create/delete behavior, including the actual cleanup performed by Firefox; do not promise secure or forensic erasure.
-  Create/delete verified in Firefox; actual cleanup after identity
-  removal is not investigated (P-001) and no erasure is promised.
-- [ ] Verify Firefox restart, event-page suspension/restart, multiple windows, OAuth redirects, and missing containers.
-  OAuth redirects and missing containers verified in Firefox;
-  restart, suspension/restart, and multiple windows are covered by
-  unit tests only and were not run in Firefox.
-- [ ] Verify behavior when the user disables Container Tabs.
-  Not run in Firefox; error presentation is unit-tested.
-- [x] Document Private Browsing and Never Remember History limitations; do not add support implicitly.
-- [x] Verify no cookie or credential access is implemented.
-- [x] Inspect the final permission set and manifest metadata.
-- [x] Run unit and Firefox integration tests.
-- [x] Run `web-ext lint` on the release package.
-- [x] Review privacy and security documentation against the actual code.
-- [ ] Prepare AMO listing text, screenshots, support URL, and source package.
-  Listing text, support URL, and source package are prepared; the
-  popup screenshot is outstanding (headless Firefox does not render
-  extension popup panels) and the options-page screenshot is
-  captured. See `docs/AMO.md`.
-- [ ] Submit to Mozilla Add-ons and resolve review findings.
-
-**Validation (Phase 4, partial, commit 529d1bc):** 94 Vitest tests pass
-(6 files), type checking passes, production build succeeds, and
-`web-ext lint` reports 0 errors / 0 warnings on `dist/`. The
-real-Firefox harness (`scripts/integration/run.mjs`, WebDriver BiDi,
-disposable profile) passed 23/23 checks on Firefox ESR 153.8.0,
-twice, including session separation, both switch modes, destination
-failure preserving the source, deletion, external removal, unknown
-containers, and same-tab redirects. Integration testing found and
-fixed a real destination-failure bug (error-document completions
-treated as success) and an `NS_BINDING_ABORTED` race in
-`src/switching.ts` (decision D-014). Phase 4 is NOT complete:
-Firefox Stable, restart/suspension/multiple-window runs, disabled
-containers, and actual cleanup investigation were not performed,
-the popup screenshot is outstanding, and AMO submission is pending.
-
-**Exit gate:** all product acceptance criteria pass on the supported Firefox baseline and the AMO submission is review-ready.
+**Known privacy boundary:** Seshift does not promise secure or forensic erasure of browser data when a Firefox container is removed. This remains a product limitation regardless of functional test results (see P-001 in `docs/DECISIONS.md`).
 
 ## Phase 5: Maintenance
-
-Only after the MVP is released:
 
 - Fix confirmed bugs.
 - Update Firefox compatibility when APIs change.
 - Keep dependencies current.
 - Re-run the privacy and permission review for every feature that changes browser access.
+- Keep the AMO listing, README, and privacy documentation aligned with the shipped build.
 
-No feature expansion is planned by default.
+## Phase 6: Product refinement (planned, not started)
+
+The 1.0.0 release is intentionally functional and modest in scope. The next planning pass should focus on user value before implementation:
+
+- Review the existing popup and profile manager for usability friction.
+- Explore a more modern, consistent visual language while preserving native-feeling Firefox interaction, accessibility, and low overhead.
+- Identify a small number of genuinely useful options based on concrete workflows.
+- Prioritize ideas by user value, implementation cost, permission impact, and privacy risk.
+- Update the product specification and obtain explicit approval before implementing new features or redesigning the UI.
+
+No feature list or redesign is approved by this roadmap entry. Discovery and planning come first.
 
 ## Not on the roadmap
 
